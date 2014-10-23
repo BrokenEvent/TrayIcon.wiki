@@ -25,6 +25,7 @@ So, if I cannot use a part of existing and working code (and if this code contai
 # Using the code
 
 To use TrayIcon in your code you must do following:
+
 1. Add TrayIcon.cs and its dependencies to your project.
 
 2. Rebuild it, to component appear in Forms Designer toolbox.
