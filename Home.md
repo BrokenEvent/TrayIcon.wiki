@@ -42,14 +42,15 @@ To use TrayIcon in your code you must do following:
 
 Somehow like this:
 
+```c#
+protected override void WndProc(ref Message m)
+{
+  if (myTrayIcon.WndProc(ref m))
+    return;
 
-    protected override void WndProc(ref Message m)
-    {
-      if (myTrayIcon.WndProc(ref m))
-        return;
-    
-      base.WndProc(ref m);
-    }
+  base.WndProc(ref m);
+}
+```
 
 TrayIcon will catch only tray-related messages and pass all other.
 
@@ -64,15 +65,17 @@ You can fully override the size and look of the tooltip. To do that you must set
 
 As there is a custom tooltip for tray icon, I've also done the implementation for other purposes. This is not the replacement of the standard ToolTip component, but it is also useful. CustomHint component uses the same principles of custom measuring and render. As it is fully custom, it has no connection with the controls, so it should be shown manually. Like this:
 
-    private void lblCustomHintTest_MouseLeave(object sender, EventArgs e)
-    {
-      customHint.Hide();
-    }
+```c#
+private void lblCustomHintTest_MouseLeave(object sender, EventArgs e)
+{
+  customHint.Hide();
+}
 
-    private void lblCustomHintTest_MouseEnter(object sender, EventArgs e)
-    {
-      customHint.Show(PointToScreen(new Point(lblCustomHintTest.Left, lblCustomHintTest.Top + lblCustomHintTest.Height)));
-    }
+private void lblCustomHintTest_MouseEnter(object sender, EventArgs e)
+{
+  customHint.Show(PointToScreen(new Point(lblCustomHintTest.Left, lblCustomHintTest.Top + lblCustomHintTest.Height)));
+}
+```
 
 After overriding its render you may use in forms such strange things as this:
 
